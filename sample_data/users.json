@@ -1,0 +1,27 @@
+[
+  {
+    "InternalKey": 101,
+    "UserCode": "SALES01",
+    "UserName": "Sales desk one"
+  },
+  {
+    "InternalKey": 102,
+    "UserCode": "SALES02",
+    "UserName": "Sales desk two"
+  },
+  {
+    "InternalKey": 103,
+    "UserCode": "SALES03",
+    "UserName": "Sales desk three"
+  },
+  {
+    "InternalKey": 104,
+    "UserCode": "SALES04",
+    "UserName": "Sales desk four"
+  },
+  {
+    "InternalKey": 105,
+    "UserCode": "PROD01",
+    "UserName": "Production clerk"
+  }
+]

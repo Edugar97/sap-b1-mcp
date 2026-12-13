@@ -1,0 +1,97 @@
+# Example bonus rules with INVENTED tables, fields, levels, subjects and scale.
+# The real file lives outside the repository; its path is [bonus] rules_file
+# in config.toml. Format: see src/bonus_rules.py.
+
+[entity_sets]                      # user tables as the Service Layer exposes them
+efficiency = "U_TARGETS"           # target per hour of each subject
+duration = "U_WEEKS"               # weeks of each product per month
+stage = "STAGES"                   # a registered object: exposed by its code
+responsibles = "U_LEADS"           # team responsibles
+
+[fields]
+employee_level = "U_Level"
+employee_code = "EmployeeCode"
+activity_final_quantity = "U_Final"
+activity_state = "U_State"
+activity_responsible = "U_Lead"
+production_order_lot = "U_Lot"
+item_stage = "U_Stage"
+item_weeks = "U_Weeks"
+efficiency_counts = "U_Counts"
+efficiency_target = "U_Target"
+duration_product = "U_Product"
+duration_month = "U_Month"
+duration_weeks = "U_WeeksN"
+duration_max_weeks = "U_WeeksMax"
+duration_min_weeks = "U_WeeksMin"
+
+[activities]
+excluded_states = [9]
+productivity_excluded_subjects = [903, 950, 951]
+loss_fields = ["U_LossA", "U_LossB"]
+production_order_doc_type = "202"  # SAP object type of production orders
+
+# Below the last step a level pays `otherwise` (default: no bonus).
+[levels.LA]
+label = "Level A"
+value = "LV-A"
+follow_up_subjects = [950, 951, 952]
+production_order_match = "text"
+stage_fallback = "No stage"
+lot_breakdown = false
+[levels.LA.validation]
+threshold = 88
+scope = "stage"
+rounded = true
+reason = "No bonus: a stage is under 88% quality"
+[levels.LA.window]
+month = "period_start"
+use_min_max_weeks = true
+default_weeks = 6
+[levels.LA.bonus]
+above = 104
+above_base = 22
+above_cap = 6
+steps = [{ from = 103, bonus = 18 }, { from = 101, bonus = 13 }, { from = 94, bonus = 8 },
+         { from = 92, bonus = 3 }]
+
+[levels.LB]
+label = "Level B"
+value = "LV-B"
+follow_up_subjects = [950, 951, 952]
+production_order_match = "number"
+lot_breakdown = true
+no_lot_label = "(no lot)"
+[levels.LB.validation]
+threshold = 88
+scope = "activity"
+rounded = false
+reason = "No bonus: an activity is under 88% quality"
+[levels.LB.window]
+month = "period_start"
+use_min_max_weeks = true
+default_weeks = 6
+[levels.LB.bonus]
+above = 101
+above_base = 1
+above_cap = 23
+
+[responsibles]
+label = "Team leads"
+follow_up_subjects = [950, 951]
+production_order_match = "number"
+follow_up_lookback_days = 112
+productivity_bonus = [{ above = 103, bonus = 12 }, { from = 101, bonus = 6 }]
+quality_bonus = [{ above = 94, bonus = 12 }, { from = 88, bonus = 6 }]
+[responsibles.window]              # default_weeks left out: no default (activity left out)
+month = "activity"
+use_min_max_weeks = false
+
+[corrections]
+leads_quality_dedupe = false
+leads_window_like_levels = false
+require_production_order_doctype = false
+exclude_extra_subjects_from_productivity = false
+[corrections.settings]
+levels_window = "LA"
+extra_productivity_excluded_subjects = [952]

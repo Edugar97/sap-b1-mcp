@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>$title</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  /* Centered horizontally and vertically: margin:auto inside a flex body that
+     fills the window (dvh follows mobile toolbars). If the window is shorter
+     than the card, it starts at the top and scrolls instead of being cut. */
+  html, body { min-height: 100%; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex;
+         background: #f4f4f5; color: #1f2933; padding: 16px;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { margin: auto; width: 100%; max-width: 380px; background: #fff; border: 1px solid #e4e4e7;
+         border-radius: 10px; padding: 28px 24px; position: relative; }
+  .logo { position: absolute; top: 20px; right: 20px; max-height: 36px; max-width: 120px; }
+  h1 { font-size: 1.35rem; margin: 0 0 8px; }
+  p.intro { margin: 0 0 20px; font-size: .95rem; line-height: 1.45; color: #3f4b57; }
+  label { display: block; font-size: .875rem; font-weight: 600; margin: 14px 0 6px; }
+  input[type=text], input[type=password] { width: 100%; padding: 10px 12px; font-size: 1rem;
+         border: 1px solid #c7cbd1; border-radius: 6px; }
+  input:focus { outline: 2px solid #52606d; outline-offset: 1px; }
+  button:disabled { opacity: .6; cursor: progress; }
+  button { width: 100%; margin-top: 22px; padding: 11px; font-size: 1rem; font-weight: 600;
+           background: #323f4b; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  p.note { margin: 14px 0 0; font-size: .8rem; color: #616e7c; line-height: 1.4; }
+  p.error { margin: 0 0 12px; padding: 10px 12px; border-radius: 6px; background: #fdecec;
+            color: #8a1c1c; font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  $logo
+  <h1>$title</h1>
+  <p class="intro">$intro</p>
+  $error
+  <form method="post" action="/login" autocomplete="on">
+    <input type="hidden" name="req" value="$req">
+    <label for="username">$user_label</label>
+    <input id="username" name="username" type="text" autocomplete="username"
+           autocapitalize="none" spellcheck="false" required>
+    <label for="password">$password_label</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">$button</button>
+  </form>
+  <p class="note">$note</p>
+</main>
+$scripts
+</body>
+</html>

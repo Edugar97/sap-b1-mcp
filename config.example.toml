@@ -1,0 +1,190 @@
+# Example configuration. As it is, it runs in SIMULATED mode with the invented
+# data in sample_data/ (fictional company "Verdant Labs"): no SAP, no network,
+# no credentials. Run the demo with:
+#     .venv\Scripts\python scripts\demo_simulated.py
+#
+# For a real SAP Business One: copy this file to config.toml (git-ignored),
+# set mode = "live" and fill in [service_layer]. NO secrets here: the password
+# is stored in the OS credential manager via `python -m src.config set-credentials`.
+[service_layer]
+mode = "simulated"             # "live" (real Service Layer) or "simulated" (local, no network)
+sample_data_dir = "sample_data"  # simulated mode only; relative to the project root
+# Live mode only:
+base_url = "https://sap-sl.example.internal:50000/b1s/v1"
+company_db = "MY_COMPANY_DB"
+company_label = "MY_COMPANY_DB (test copy)"   # optional: shown in every tool answer
+test_database = false          # true for a test copy (its data may be old)
+username = "mcp_readonly"      # dedicated, least-privilege SAP user
+ca_bundle = ""                 # path to your CA / self-signed cert (preferred)
+verify_tls = true              # only set false for throwaway local tests
+timeout_seconds = 30
+
+# Plant availability for check_plant_availability / preview_sales_quotation.
+# - "sample": invented weeks generated relative to today on every load (from
+#   sample_weeks_before weeks back to sample_weeks_after weeks ahead), with the
+#   same columns as an export; the demo never expires.
+# - "csv": reads an exported snapshot from csv_path (for example the format
+#   reference sample_data/availability_snapshot.csv, or your real export).
+[availability]
+provider = "sample"
+sample_weeks_before = 20
+sample_weeks_after = 80
+csv_path = "sample_data/availability_snapshot.csv"  # provider "csv"; relative to the project root
+snapshot_date = ""        # provider "csv": YYYY-MM-DD of the export; empty = file modification date
+max_age_days = 7          # warn when the snapshot is older than this
+encoding = "utf-8-sig"
+delimiter = ","
+customer_mode = false     # true: hide check_plant_availability (quantities);
+                          # only the yes/no customer tool stays
+reservations_path = "demo_state/demo_reservations.csv"  # local demo reservations, never SAP
+max_checks_per_customer_per_day = 5   # check_availability_for_customer; 0 = no limit
+usage_path = "demo_state/demo_usage.json"   # local per-day check counts, never SAP
+
+# Logical name -> column header in your CSV (one row per week).
+[availability.columns]
+year = "year"
+week = "week"
+lab_projection = "lab_projection"
+lab_contracted = "lab_contracted"
+lab_accumulated = "lab_cumulative"
+greenhouse_projection = "greenhouse_projection"
+greenhouse_contracted = "greenhouse_contracted"
+greenhouse_accumulated = "greenhouse_cumulative"
+nursery_projection = "nursery_projection"
+nursery_contracted = "nursery_contracted"
+nursery_accumulated = "nursery_cumulative"
+
+# Sales stage -> SAP item code used in the quotation preview.
+[availability.items]
+lab = "SAMPLE-LAB-01"
+greenhouse = "SAMPLE-GH-01"
+nursery = "SAMPLE-NUR-01"
+
+# Prices for preview_sales_quotation come from this workbook, not from SAP.
+# Sheets read: list_prices, discount_bands, rules (see src/pricing.py).
+[pricing]
+price_list_path = "sample_data/price_list.xlsx"   # relative to the project root
+
+# Organization mode (remote connector, one SAP user per person):
+#     .venv\Scripts\python -m src.org.app [--public-url https://...]
+# See docs/org-mode-design.md. Uses [service_layer] base_url / company_db /
+# ca_bundle / mode; username is ignored and no password is stored anywhere.
+# Always listens on 127.0.0.1 (no host option).
+[org]
+public_url = "https://mcp.example.com"   # public URL of the Cloudflare tunnel
+port = 8765
+tools = ["list_recent_activities", "get_activity", "get_employee",
+         "list_production_orders", "get_production_order", "operator_hours_report",
+         "get_item_inventory", "list_inventory", "list_item_batches", "find_batch",
+         "list_expiring_batches", "list_batch_cost_movements",
+         "operator_bonus_report", "operator_quality_report", "responsible_team_report"]
+allowed_redirect_uris = ["https://claude.ai/api/mcp/auth_callback",
+                         "https://claude.com/api/mcp/auth_callback"]
+allow_localhost_redirects = false    # development only
+# Sessions (in memory only; a restart closes all). While a token is valid its
+# Service Layer session is kept alive with a minimal read every
+# keepalive_minutes (always shorter than the SessionTimeout from /Login).
+max_token_hours = 168                # absolute limit after the login (expires_in)
+idle_hours = 0                       # > 0: the token also ends after this long without use
+keepalive_minutes = 20
+# Open sessions per SAP user; a login beyond the limit sees "This user already
+# has an open session." (only with the right password).
+max_sessions_per_user = 1
+session_overrides = {}               # e.g. { "jdoe" = 2 } (case-insensitive)
+allow_takeover = true                # button that closes the user's oldest session
+trust_cloudflare_ip_header = true    # CF-Connecting-IP, only from 127.0.0.1
+# Per user: this many CONSECUTIVE logins rejected by SAP lock the user in the
+# connector with no expiry, before SAP's own lockout limit (configurable in SAP;
+# SAP's counter does not reset with time). Only a successful login or
+# scripts\unlock_user.ps1 resets it. Allowed values 1..4 (default 3); the
+# state is kept in data_dir.
+login_max_failures_per_user = 3
+# Per IP (in memory): failures inside the window block the IP for the lockout time.
+login_max_failures_per_ip = 10
+login_window_minutes = 15
+login_lockout_minutes = 15
+audit_dir = "logs"                   # one JSONL file per day; git-ignored
+data_dir = "org_data"                # service state (login lockout); private folder
+audit_retention_days = 90
+login_template_dir = ""              # local folder OUTSIDE the repo with login.html and logo.*
+# Who may sign in (SAP user names, case-insensitive). A refused user sees the
+# same "wrong credentials" message; the audit trail records the reason.
+blocked_users = ["manager"]          # never allowed (refused before SAP is called)
+allowed_users = []                   # if not empty, ONLY these users may sign in
+# SAP superusers are also refused when SAP lets the user read its own record
+# (Users.Superuser), unless listed here; if it cannot be read, only the lists apply.
+# A listed superuser must still pass blocked_users / allowed_users.
+allowed_superusers = []
+
+# Optional: replace any login page text (keys: see DEFAULT_LOGIN_TEXTS in
+# src/org/config.py); lang is the language of the page.
+#
+# Example: Spanish localization (uncomment to use)
+# [org.login]
+# lang = "es"
+# title = "Acceso a SAP Business One"
+# intro = "Inicia sesión con tus credenciales de SAP Business One. El acceso es de solo lectura."
+# note = "La contraseña solo sirve para abrir la sesión en SAP y no queda guardada."
+# button = "Iniciar sesión"
+# user_label = "Nombre de usuario"
+# password_label = "Clave"
+# invalid_credentials = "El usuario o la clave no son válidos."
+# access_denied = "Este usuario de SAP no puede usar el conector. Pide ayuda a soporte."
+# blocked = "Se superó el número de intentos. Espera unos minutos antes de volver a probar."
+# unavailable = "SAP no responde en este momento. Prueba otra vez más tarde."
+# expired_request = "La solicitud de inicio de sesión caducó. Conéctate otra vez desde Claude."
+# already_completed = "El inicio de sesión ya terminó. Cierra esta ventana y regresa a Claude."
+# form_rejected = "El formulario no es válido. Conéctate otra vez desde Claude."
+# user_locked = "Este usuario está bloqueado en el conector tras varios intentos fallidos. Pide a soporte que lo desbloquee."
+# password_expired = "Tu clave de SAP caducó. Actualízala en SAP y conéctate otra vez desde Claude."
+# session_limit = "Este usuario ya tiene otra sesión activa."
+# takeover_button = "Cerrar la sesión anterior y continuar"
+# contact_it = "Pide ayuda a soporte."
+# takeover_expired = "El enlace para terminar la sesión previa ya no sirve. Vuelve a iniciar sesión."
+
+# Activity field dictionary (labels of user fields, dates, duration, subjects).
+# Keep the company's real file OUTSIDE the repository; relative paths are
+# relative to the project root. Loaded at startup. See
+# sample_data/activity_fields.example.toml for the structure.
+[activities]
+activity_fields_file = "sample_data/activity_fields.example.toml"
+
+# Inventory field dictionary (stdio and org): labels of the standard fields,
+# texts of batch status / valuation method, and user fields (U_) of items,
+# warehouses and batches. Keep the real one OUTSIDE the repository; see
+# sample_data/inventory_fields.example.toml for the structure. The batch tools
+# also need the MCP_INV_* queries of queries/catalog.toml registered in SAP
+# (scripts/register_queries.py --user SAP_USER --apply; asks the password).
+[inventory]
+inventory_fields_file = "sample_data/inventory_fields.example.toml"
+# Longest date range of list_batch_cost_movements (days, 1..3660).
+max_movement_days = 366
+
+# Bonus rules (stdio and org): operator_bonus_report, operator_quality_report,
+# responsible_team_report. Keep the real file OUTSIDE the repository; see
+# sample_data/bonus_rules.example.toml (invented tables, levels and subjects).
+# Without it the bonus tools answer that bonuses are not configured.
+[bonus]
+rules_file = "sample_data/bonus_rules.example.toml"
+
+# operator_hours_report: hours per operator from task activities (stdio and org).
+# Field names below are the invented ones of sample_data/; use your own.
+# The quantity fields must be "quantity" fields of the dictionary. Subject
+# multipliers and categories come from the dictionary ([subjects]); the
+# subject_multipliers below only apply to subjects the dictionary does not list.
+[operator_hours]
+max_range_days = 31
+detail_max_rows = 200
+max_activities = 20000                  # refuse ranges with more task activities than this
+production_order_doc_type = "202"       # DocType of an activity linked to a production order
+lot_field = "U_LotReference"            # production order user field with the lot
+initial_quantity_field = "U_QtyStart"   # activity user field
+final_quantity_field = "U_QtyEnd"       # activity user field
+strip_last_name_number = true           # "07 Morales" -> "Morales"
+hours_per_day = 24                      # for durations in days
+[operator_hours.subject_multipliers]    # subject name (ActivitySubjects.Description) -> factor
+"Night shift transplant" = 1.5
+
+# Customer identification (identify_customer).
+[customers]
+nrc_field = "AdditionalID"   # Service Layer field of the business partner with the tax registration number

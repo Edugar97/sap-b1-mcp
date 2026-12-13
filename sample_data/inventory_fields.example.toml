@@ -1,0 +1,89 @@
+# Example inventory field dictionary (INVENTED fields, for the simulator and
+# the tests). The real dictionary is a local file outside the repository,
+# referenced by [inventory] inventory_fields_file in the config.
+#
+# [labels]       label of each standard output key (built-in defaults apply
+#                to the keys not listed here)
+# [values.*]     text of coded values: batch_status, valuation_method
+# [groups]       user field groups, in display order
+# [[field]]      table = "item" | "warehouse" | "batch"; name (U_...), label,
+#                kind (quantity, number, text, choice, date, linked), group,
+#                values (choice), linked_table (linked)
+
+[labels]
+in_stock = "On hand"
+committed = "Committed"
+ordered = "Ordered"
+available = "Available"
+average_cost = "Average cost"
+value = "Inventory value"
+status = "Batch status"
+admission_date = "Admission date"
+manufacturing_date = "Manufacturing date"
+expiration_date = "Expiration date"
+attribute_1 = "Supplier batch"
+attribute_2 = "Batch attribute 2"
+
+[values.batch_status]
+bdsStatus_Released = "Released"
+bdsStatus_NotAccessible = "Not accessible"
+bdsStatus_Locked = "Locked"
+
+[values.valuation_method]
+bis_MovingAverage = "Moving average"
+bis_Standard = "Standard"
+bis_FIFO = "FIFO"
+bis_SNB = "By batch"
+
+[groups]
+production = "Production"
+quality = "Quality"
+storage = "Storage"
+
+# --- Items (OITM) ---
+[[field]]
+table = "item"
+name = "U_Stage"
+label = "Stage"
+kind = "choice"
+group = "production"
+values = { P = "Propagation", A = "Acclimatization", D = "Dispatch" }
+
+[[field]]
+table = "item"
+name = "U_ShelfLife"
+label = "Shelf life (days)"
+kind = "number"
+group = "storage"
+
+[[field]]
+table = "item"
+name = "U_Hazard"
+label = "Hazardous material"
+kind = "choice"
+group = "storage"
+values = { Y = "Yes", N = "No" }
+
+[[field]]
+table = "item"
+name = "U_NotInDatabase"          # not in the sample database: ignored
+label = "Field that does not exist"
+kind = "text"
+group = "storage"
+
+# --- Warehouses per item (OITW) ---
+[[field]]
+table = "warehouse"
+name = "U_Zone"
+label = "Zone"
+kind = "text"
+group = "storage"
+
+# --- Batches (OBTN) ---
+[[field]]
+table = "batch"
+name = "U_QcResult"
+label = "QC result"
+kind = "choice"
+group = "quality"
+values = { A = "Approved", R = "Rejected" }

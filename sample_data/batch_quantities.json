@@ -1,0 +1,72 @@
+[
+  {
+    "ItemCode": "SAMPLE-RGT-01",
+    "WhsCode": "MAIN",
+    "MdAbsEntry": 1,
+    "Quantity": 12,
+    "CommitQty": 2
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-01",
+    "WhsCode": "COLD",
+    "MdAbsEntry": 1,
+    "Quantity": 8,
+    "CommitQty": 0
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-01",
+    "WhsCode": "COLD",
+    "MdAbsEntry": 2,
+    "Quantity": 20,
+    "CommitQty": 0
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-01",
+    "WhsCode": "MAIN",
+    "MdAbsEntry": 3,
+    "Quantity": 5,
+    "CommitQty": 0
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-02",
+    "WhsCode": "MAIN",
+    "MdAbsEntry": 4,
+    "Quantity": 5,
+    "CommitQty": 1
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-02",
+    "WhsCode": "MAIN",
+    "MdAbsEntry": 5,
+    "Quantity": 7,
+    "CommitQty": 0
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-02",
+    "WhsCode": "COLD",
+    "MdAbsEntry": 5,
+    "Quantity": 3,
+    "CommitQty": 0
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-02",
+    "WhsCode": "MAIN",
+    "MdAbsEntry": 6,
+    "Quantity": 4,
+    "CommitQty": 0
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-01",
+    "WhsCode": "COLD",
+    "MdAbsEntry": 7,
+    "Quantity": 6,
+    "CommitQty": 0
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-03",
+    "WhsCode": "MAIN",
+    "MdAbsEntry": 8,
+    "Quantity": 0,
+    "CommitQty": 0
+  }
+]

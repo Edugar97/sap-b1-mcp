@@ -1,0 +1,34 @@
+# Test configuration with invented data (paths relative to the project root).
+[service_layer]
+mode = "simulated"
+sample_data_dir = "sample_data"
+
+[availability]
+provider = "csv"
+csv_path = "tests/fixtures/availability_sample.csv"
+snapshot_date = "2030-03-04"
+max_age_days = 7
+
+[availability.columns]
+year = "Year"
+week = "Week"
+lab_projection = "LabProj"
+lab_contracted = "LabContr"
+lab_accumulated = "LabAcc"
+greenhouse_projection = "GhProj"
+greenhouse_contracted = "GhContr"
+greenhouse_accumulated = "GhAcc"
+nursery_projection = "NurProj"
+nursery_contracted = "NurContr"
+nursery_accumulated = "NurAcc"
+
+[availability.items]
+lab = "DEMO-LAB"
+greenhouse = "DEMO-GH"
+nursery = "DEMO-NUR"
+
+[pricing]
+price_list_path = "tests/fixtures/price_list_sample.xlsx"
+
+[customers]
+nrc_field = "TaxRegNo"

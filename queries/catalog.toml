@@ -1,0 +1,117 @@
+# Approved SQL queries for the sap-b1 MCP server.
+#
+# Each [[query]] points to one .sql file in this folder. Rules (checked by
+# src/queries.py, both when the server runs a query and when
+# scripts/register_queries.py registers it in SAP):
+#   - code: starts with MCP_, only A-Z 0-9 _, 30 characters at most.
+#   - the SQL is a single SELECT (comments are ignored, ';' only at the end).
+#   - every :Placeholder in the SQL is declared under params, and vice versa.
+#   - param types: date (YYYYMMDD), int, decimal, text (optional max_length,
+#     default 50, max 254; ' & = and backslash are rejected), pattern (text
+#     compared with LIKE; '%' = all; never empty).
+#
+# Changing a .sql file here does not change SAP until register_queries.py
+# is run with --apply.
+
+[[query]]
+code = "MCP_SO_OPEN_BY_DUE_MONTH"
+name = "Open sales orders by delivery month"
+description = "Number and total of open sales orders per year and month of the delivery date (ORDR.DocDueDate), between FromDate and ToDate inclusive."
+file = "open_sales_orders_by_due_month.sql"
+
+# SAP returns one row per day; the connector adds them up per month.
+[query.month_rollup]
+date_column = "DueDate"
+year_column = "DueYear"
+month_column = "DueMonth"
+sum_columns = ["OpenOrders", "OpenTotal"]
+
+[query.params.FromDate]
+type = "date"
+description = "First delivery date to include (YYYYMMDD)."
+
+[query.params.ToDate]
+type = "date"
+description = "Last delivery date to include (YYYYMMDD)."
+
+# --- Inventory batches (used internally by the inventory tools) ---
+# SQLQueries reads the tables directly and does not apply the SAP user's cost
+# authorizations. The quantity queries return no costs; the two cost queries
+# (MCP_INV_BATCH_COST, MCP_INV_BATCH_MOVES) are only run after SAP has shown
+# the user an item cost through the Items entity (src/inventory.py).
+
+[[query]]
+code = "MCP_INV_BATCH_BY_ITEM"
+name = "Batch quantities of one item by warehouse"
+description = "Quantity and committed quantity per batch and warehouse (OBTQ) of one item, with the batch number and its internal key (BatchEntry). No costs."
+file = "inventory_batch_stock_by_item.sql"
+
+[query.params.ItemCode]
+type = "text"
+description = "Item code."
+
+[[query]]
+code = "MCP_INV_BATCH_BY_NUMBER"
+name = "Batch quantities by batch number"
+description = "Quantity and committed quantity per item and warehouse of the batches with one batch number. No costs."
+file = "inventory_batch_stock_by_number.sql"
+
+[query.params.BatchNumber]
+type = "text"
+max_length = 100
+description = "Batch number (OBTN.DistNumber)."
+
+[[query]]
+code = "MCP_INV_BATCH_COST"
+name = "Stock value per warehouse (items valued by batch)"
+description = "Total quantity (in - out) and total cost (TransValue) per item and warehouse of the items valued by batch, from the warehouse journal (OINM); unit cost = total cost / total quantity. CONTAINS COSTS: run only for users that SAP lets see item costs."
+file = "inventory_batch_cost.sql"
+
+[query.params.ItemCode]
+type = "pattern"
+description = "Item code, or a LIKE pattern ('%' = all)."
+
+[query.params.Warehouse]
+type = "pattern"
+description = "Warehouse code, or a LIKE pattern ('%' = all)."
+
+[[query]]
+code = "MCP_INV_BATCH_MOVES"
+name = "Batch movements with cost"
+description = "Stock movements of batch-managed items between FromDate and ToDate, one row per movement line and batch, with batch quantity, unit cost (CalcPrice) and line value (OINM / OITL / ITL1). CONTAINS COSTS: run only for users that SAP lets see item costs."
+file = "inventory_batch_moves.sql"
+
+[query.params.FromDate]
+type = "date"
+description = "First posting date to include (YYYYMMDD)."
+
+[query.params.ToDate]
+type = "date"
+description = "Last posting date to include (YYYYMMDD)."
+
+[query.params.ItemCode]
+type = "pattern"
+description = "Item code, or a LIKE pattern ('%' = all)."
+
+[query.params.Warehouse]
+type = "pattern"
+description = "Warehouse code, or a LIKE pattern ('%' = all)."
+
+[query.params.Batch]
+type = "pattern"
+max_length = 100
+description = "Batch number, or a LIKE pattern ('%' = all). Lines without batch detail always come back."
+
+[[query]]
+code = "MCP_INV_BATCH_EXPIRING"
+name = "Batches with stock by expiration date"
+description = "Batches with stock (per warehouse) whose expiration date is between FromDate and ToDate inclusive, earliest first. No costs."
+file = "inventory_batch_stock_expiring.sql"
+
+[query.params.FromDate]
+type = "date"
+description = "First expiration date to include (YYYYMMDD)."
+
+[query.params.ToDate]
+type = "date"
+description = "Last expiration date to include (YYYYMMDD)."

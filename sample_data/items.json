@@ -1,0 +1,567 @@
+[
+  {
+    "ItemCode": "SAMPLE-LAB-01",
+    "ItemName": "In-vitro blueberry plantlet, lab stage",
+    "ItemType": "itItems",
+    "InventoryItem": "tYES",
+    "SalesItem": "tYES",
+    "PurchaseItem": "tNO",
+    "Frozen": "tNO",
+    "QuantityOnStock": 182400,
+    "QuantityOrderedFromVendors": 10000,
+    "QuantityOrderedByCustomers": 31714,
+    "ItemPrices": [
+      {
+        "PriceList": 1,
+        "Price": 0.27,
+        "Currency": "USD"
+      },
+      {
+        "PriceList": 2,
+        "Price": 0.297,
+        "Currency": "USD"
+      }
+    ],
+    "ItemWarehouseInfoCollection": [
+      {
+        "ItemCode": "SAMPLE-LAB-01",
+        "WarehouseCode": "LAB",
+        "InStock": 182400,
+        "Committed": 31714,
+        "Ordered": 5000,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-LAB-01",
+        "WarehouseCode": "GH",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-LAB-01",
+        "WarehouseCode": "NUR",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-LAB-01",
+        "WarehouseCode": "MAIN",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 5000,
+        "StandardAveragePrice": 0.0
+      }
+    ],
+    "ItemsGroupCode": 100,
+    "InventoryUOM": "Plant",
+    "ManageBatchNumbers": "tNO",
+    "CostAccountingMethod": "bis_MovingAverage",
+    "AvgStdPrice": 0.12,
+    "U_Stage": "P"
+  },
+  {
+    "ItemCode": "SAMPLE-GH-01",
+    "ItemName": "Acclimatized blueberry seedling, greenhouse stage",
+    "ItemType": "itItems",
+    "InventoryItem": "tYES",
+    "SalesItem": "tYES",
+    "PurchaseItem": "tNO",
+    "Frozen": "tNO",
+    "QuantityOnStock": 97550,
+    "QuantityOrderedFromVendors": 5000,
+    "QuantityOrderedByCustomers": 27629,
+    "ItemPrices": [
+      {
+        "PriceList": 1,
+        "Price": 0.4,
+        "Currency": "USD"
+      },
+      {
+        "PriceList": 2,
+        "Price": 0.44,
+        "Currency": "USD"
+      }
+    ],
+    "ItemWarehouseInfoCollection": [
+      {
+        "ItemCode": "SAMPLE-GH-01",
+        "WarehouseCode": "LAB",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-GH-01",
+        "WarehouseCode": "GH",
+        "InStock": 96350,
+        "Committed": 27100,
+        "Ordered": 5000,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-GH-01",
+        "WarehouseCode": "NUR",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-GH-01",
+        "WarehouseCode": "MAIN",
+        "InStock": 1200,
+        "Committed": 529,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      }
+    ],
+    "ItemsGroupCode": 100,
+    "InventoryUOM": "Plant",
+    "ManageBatchNumbers": "tNO",
+    "CostAccountingMethod": "bis_MovingAverage",
+    "AvgStdPrice": 0.21,
+    "U_Stage": "A"
+  },
+  {
+    "ItemCode": "SAMPLE-NUR-01",
+    "ItemName": "Field-ready blueberry plant, nursery stage",
+    "ItemType": "itItems",
+    "InventoryItem": "tYES",
+    "SalesItem": "tYES",
+    "PurchaseItem": "tNO",
+    "Frozen": "tNO",
+    "QuantityOnStock": 64780,
+    "QuantityOrderedFromVendors": 5000,
+    "QuantityOrderedByCustomers": 12765,
+    "ItemPrices": [
+      {
+        "PriceList": 1,
+        "Price": 0.61,
+        "Currency": "USD"
+      },
+      {
+        "PriceList": 2,
+        "Price": 0.671,
+        "Currency": "USD"
+      }
+    ],
+    "ItemWarehouseInfoCollection": [
+      {
+        "ItemCode": "SAMPLE-NUR-01",
+        "WarehouseCode": "LAB",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-NUR-01",
+        "WarehouseCode": "GH",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-NUR-01",
+        "WarehouseCode": "NUR",
+        "InStock": 64780,
+        "Committed": 12765,
+        "Ordered": 5000,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-NUR-01",
+        "WarehouseCode": "MAIN",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      }
+    ],
+    "ItemsGroupCode": 100,
+    "InventoryUOM": "Plant",
+    "ManageBatchNumbers": "tNO",
+    "CostAccountingMethod": "bis_MovingAverage",
+    "AvgStdPrice": 0.35,
+    "U_Stage": "D"
+  },
+  {
+    "ItemCode": "SAMPLE-LAB-02",
+    "ItemName": "In-vitro raspberry plantlet, lab stage",
+    "ItemType": "itItems",
+    "InventoryItem": "tYES",
+    "SalesItem": "tYES",
+    "PurchaseItem": "tNO",
+    "Frozen": "tNO",
+    "QuantityOnStock": 45120,
+    "QuantityOrderedFromVendors": 5000,
+    "QuantityOrderedByCustomers": 7097,
+    "ItemPrices": [
+      {
+        "PriceList": 1,
+        "Price": 0.29,
+        "Currency": "USD"
+      },
+      {
+        "PriceList": 2,
+        "Price": 0.319,
+        "Currency": "USD"
+      }
+    ],
+    "ItemWarehouseInfoCollection": [
+      {
+        "ItemCode": "SAMPLE-LAB-02",
+        "WarehouseCode": "LAB",
+        "InStock": 45120,
+        "Committed": 7097,
+        "Ordered": 5000,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-LAB-02",
+        "WarehouseCode": "GH",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-LAB-02",
+        "WarehouseCode": "NUR",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-LAB-02",
+        "WarehouseCode": "MAIN",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      }
+    ],
+    "ItemsGroupCode": 100,
+    "InventoryUOM": "Plant",
+    "ManageBatchNumbers": "tNO",
+    "CostAccountingMethod": "bis_MovingAverage",
+    "AvgStdPrice": 0.13,
+    "U_Stage": "P"
+  },
+  {
+    "ItemCode": "SAMPLE-SUP-01",
+    "ItemName": "Peat substrate bag 50 L",
+    "ItemType": "itItems",
+    "InventoryItem": "tYES",
+    "SalesItem": "tNO",
+    "PurchaseItem": "tYES",
+    "Frozen": "tNO",
+    "QuantityOnStock": 340,
+    "QuantityOrderedFromVendors": 0,
+    "QuantityOrderedByCustomers": 0,
+    "ItemPrices": [
+      {
+        "PriceList": 1,
+        "Price": 0.0,
+        "Currency": "USD"
+      },
+      {
+        "PriceList": 2,
+        "Price": 0.0,
+        "Currency": "USD"
+      }
+    ],
+    "ItemWarehouseInfoCollection": [
+      {
+        "ItemCode": "SAMPLE-SUP-01",
+        "WarehouseCode": "LAB",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-SUP-01",
+        "WarehouseCode": "GH",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-SUP-01",
+        "WarehouseCode": "NUR",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-SUP-01",
+        "WarehouseCode": "MAIN",
+        "InStock": 340,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      }
+    ],
+    "ItemsGroupCode": 101,
+    "InventoryUOM": "Bag",
+    "ManageBatchNumbers": "tNO",
+    "CostAccountingMethod": "bis_MovingAverage",
+    "AvgStdPrice": 4.75
+  },
+  {
+    "ItemCode": "SAMPLE-SUP-02",
+    "ItemName": "Seedling tray, 128 cells",
+    "ItemType": "itItems",
+    "InventoryItem": "tYES",
+    "SalesItem": "tNO",
+    "PurchaseItem": "tYES",
+    "Frozen": "tNO",
+    "QuantityOnStock": 2150,
+    "QuantityOrderedFromVendors": 0,
+    "QuantityOrderedByCustomers": 0,
+    "ItemPrices": [
+      {
+        "PriceList": 1,
+        "Price": 0.0,
+        "Currency": "USD"
+      },
+      {
+        "PriceList": 2,
+        "Price": 0.0,
+        "Currency": "USD"
+      }
+    ],
+    "ItemWarehouseInfoCollection": [
+      {
+        "ItemCode": "SAMPLE-SUP-02",
+        "WarehouseCode": "LAB",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-SUP-02",
+        "WarehouseCode": "GH",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-SUP-02",
+        "WarehouseCode": "NUR",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-SUP-02",
+        "WarehouseCode": "MAIN",
+        "InStock": 2150,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      }
+    ],
+    "ItemsGroupCode": 101,
+    "InventoryUOM": "Unit",
+    "ManageBatchNumbers": "tNO",
+    "CostAccountingMethod": "bis_MovingAverage",
+    "AvgStdPrice": 0.82
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-01",
+    "ItemName": "Culture medium powder 1 kg",
+    "ItemType": "itItems",
+    "InventoryItem": "tYES",
+    "SalesItem": "tNO",
+    "PurchaseItem": "tYES",
+    "Frozen": "tNO",
+    "ItemsGroupCode": 102,
+    "InventoryUOM": "kg",
+    "ManageBatchNumbers": "tYES",
+    "CostAccountingMethod": "bis_SNB",
+    "AvgStdPrice": 0.0,
+    "QuantityOnStock": 51,
+    "QuantityOrderedFromVendors": 0,
+    "QuantityOrderedByCustomers": 2,
+    "ItemPrices": [],
+    "ItemWarehouseInfoCollection": [
+      {
+        "ItemCode": "SAMPLE-RGT-01",
+        "WarehouseCode": "LAB",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-01",
+        "WarehouseCode": "GH",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-01",
+        "WarehouseCode": "NUR",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-01",
+        "WarehouseCode": "MAIN",
+        "InStock": 17,
+        "Committed": 2,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-01",
+        "WarehouseCode": "COLD",
+        "InStock": 34,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      }
+    ],
+    "U_ShelfLife": 365
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-02",
+    "ItemName": "Rooting hormone solution 1 L",
+    "ItemType": "itItems",
+    "InventoryItem": "tYES",
+    "SalesItem": "tNO",
+    "PurchaseItem": "tYES",
+    "Frozen": "tNO",
+    "ItemsGroupCode": 102,
+    "InventoryUOM": "L",
+    "ManageBatchNumbers": "tYES",
+    "CostAccountingMethod": "bis_MovingAverage",
+    "AvgStdPrice": 18.5,
+    "QuantityOnStock": 19,
+    "QuantityOrderedFromVendors": 10,
+    "QuantityOrderedByCustomers": 1,
+    "ItemPrices": [],
+    "ItemWarehouseInfoCollection": [
+      {
+        "ItemCode": "SAMPLE-RGT-02",
+        "WarehouseCode": "LAB",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-02",
+        "WarehouseCode": "GH",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-02",
+        "WarehouseCode": "NUR",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-02",
+        "WarehouseCode": "MAIN",
+        "InStock": 16,
+        "Committed": 1,
+        "Ordered": 10,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-02",
+        "WarehouseCode": "COLD",
+        "InStock": 3,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      }
+    ],
+    "U_ShelfLife": 180,
+    "U_Hazard": "Y"
+  },
+  {
+    "ItemCode": "SAMPLE-RGT-03",
+    "ItemName": "Agar gel 500 g",
+    "ItemType": "itItems",
+    "InventoryItem": "tYES",
+    "SalesItem": "tNO",
+    "PurchaseItem": "tYES",
+    "Frozen": "tNO",
+    "ItemsGroupCode": 102,
+    "InventoryUOM": "Unit",
+    "ManageBatchNumbers": "tYES",
+    "CostAccountingMethod": "bis_MovingAverage",
+    "AvgStdPrice": 6.2,
+    "QuantityOnStock": 0,
+    "QuantityOrderedFromVendors": 0,
+    "QuantityOrderedByCustomers": 0,
+    "ItemPrices": [],
+    "ItemWarehouseInfoCollection": [
+      {
+        "ItemCode": "SAMPLE-RGT-03",
+        "WarehouseCode": "LAB",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-03",
+        "WarehouseCode": "GH",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-03",
+        "WarehouseCode": "NUR",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-03",
+        "WarehouseCode": "MAIN",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      },
+      {
+        "ItemCode": "SAMPLE-RGT-03",
+        "WarehouseCode": "COLD",
+        "InStock": 0,
+        "Committed": 0,
+        "Ordered": 0,
+        "StandardAveragePrice": 0.0
+      }
+    ]
+  }
+]

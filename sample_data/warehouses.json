@@ -1,0 +1,22 @@
+[
+  {
+    "WarehouseCode": "LAB",
+    "WarehouseName": "Laboratory"
+  },
+  {
+    "WarehouseCode": "GH",
+    "WarehouseName": "Greenhouse"
+  },
+  {
+    "WarehouseCode": "NUR",
+    "WarehouseName": "Nursery"
+  },
+  {
+    "WarehouseCode": "MAIN",
+    "WarehouseName": "Main store"
+  },
+  {
+    "WarehouseCode": "COLD",
+    "WarehouseName": "Cold room"
+  }
+]

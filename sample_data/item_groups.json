@@ -1,0 +1,14 @@
+[
+  {
+    "Number": 100,
+    "GroupName": "Plants"
+  },
+  {
+    "Number": 101,
+    "GroupName": "Supplies"
+  },
+  {
+    "Number": 102,
+    "GroupName": "Reagents"
+  }
+]

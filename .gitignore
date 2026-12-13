@@ -1,0 +1,26 @@
+config.toml
+*.jsonl
+*.log
+.env
+__pycache__/
+.venv/
+*.pem
+*.crt
+# Real exports (availability snapshot). Invented examples live in tests/fixtures/.
+data/
+# Local files written by the simulated demo (reservations, usage counters) and by
+# org.example.toml (demo_state/org_audit, demo_state/org_data).
+demo_state/
+# Organization mode audit trail.
+logs/
+# Organization mode data (login lockout state, session list).
+org_data/
+org-data/
+# Keys, certificates, backups and local tool folders.
+*.key
+*.pfx
+*.p12
+*.bak
+*.zip
+.claude/
+.pytest_cache/

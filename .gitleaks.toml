@@ -1,0 +1,24 @@
+# gitleaks configuration: the default rules, plus an allowlist for the
+# documented DEMO and TEST credentials only. Nothing here is a real secret:
+# the project never stores a real password (the stdio server reads it from the
+# OS credential manager; organization mode never keeps it at all).
+title = "sap-b1-mcp"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Documented demo and test credentials (invented, simulator only)"
+regexes = [
+    # Demo users of the simulator (sample_data/sim_users.json). They are written
+    # by scripts/build_sample_data.py and documented in README.md and
+    # org.example.toml so anyone can sign in to the local organization-mode demo.
+    '''Demo-Ana-2026''',
+    '''Demo-Luis-2026''',
+    # Sentinel passwords of the tests: unique strings the tests search for in
+    # logs, responses and the audit trail to prove a password never leaks.
+    '''Sentinel-Ana-7qZ!x9&w''',
+    '''Sentinel-Luis-K3v#p2''',
+    '''Sentinel-Manager-4m\$Lq8''',
+    '''Sentinel-Ops-4f#Q9z''',
+]

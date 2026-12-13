@@ -1,0 +1,90 @@
+{
+  "U_TARGETS": [
+    {
+      "Code": "901",
+      "Name": "901",
+      "U_Counts": 1,
+      "U_Target": 40
+    },
+    {
+      "Code": "902",
+      "Name": "902",
+      "U_Counts": 1,
+      "U_Target": 25
+    },
+    {
+      "Code": "903",
+      "Name": "903",
+      "U_Counts": 1,
+      "U_Target": 5
+    },
+    {
+      "Code": "952",
+      "Name": "952",
+      "U_Counts": 1,
+      "U_Target": 0
+    }
+  ],
+  "U_WEEKS": [
+    {
+      "Code": "1",
+      "Name": "1",
+      "U_Product": "SAMPLE-GH-01",
+      "U_Month": 6,
+      "U_WeeksN": 3,
+      "U_WeeksMax": 5,
+      "U_WeeksMin": 2
+    },
+    {
+      "Code": "2",
+      "Name": "2",
+      "U_Product": "SAMPLE-NUR-01",
+      "U_Month": 6,
+      "U_WeeksN": 3,
+      "U_WeeksMax": 5,
+      "U_WeeksMin": 2
+    },
+    {
+      "Code": "3",
+      "Name": "3",
+      "U_Product": "SAMPLE-GH-01",
+      "U_Month": 5,
+      "U_WeeksN": 2,
+      "U_WeeksMax": 4,
+      "U_WeeksMin": 1
+    },
+    {
+      "Code": "4",
+      "Name": "4",
+      "U_Product": "SAMPLE-NUR-01",
+      "U_Month": 5,
+      "U_WeeksN": 2,
+      "U_WeeksMax": 4,
+      "U_WeeksMin": 1
+    }
+  ],
+  "STAGES": [
+    {
+      "Code": "P",
+      "Name": "Rooting bench"
+    },
+    {
+      "Code": "A",
+      "Name": "Hardening"
+    },
+    {
+      "Code": "D",
+      "Name": "Dispatch"
+    }
+  ],
+  "U_LEADS": [
+    {
+      "Code": "421",
+      "Name": "Andrea Lemus"
+    },
+    {
+      "Code": "422",
+      "Name": "Oscar Villeda"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "Code": 10,
+    "Description": "Follow-up",
+    "ActivityType": 1,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 11,
+    "Description": "Delivery",
+    "ActivityType": 1,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 12,
+    "Description": "Visit",
+    "ActivityType": 2,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 13,
+    "Description": "Quotation",
+    "ActivityType": 2,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 14,
+    "Description": "Payment",
+    "ActivityType": 4,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 20,
+    "Description": "Subculture",
+    "ActivityType": 3,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 21,
+    "Description": "Rooting",
+    "ActivityType": 3,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 22,
+    "Description": "Transplant",
+    "ActivityType": 5,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 23,
+    "Description": "Night shift transplant",
+    "ActivityType": 5,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 24,
+    "Description": "Tray packing",
+    "ActivityType": 6,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 25,
+    "Description": "Cleaning",
+    "ActivityType": 6,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 26,
+    "Description": "Quality follow-up",
+    "ActivityType": 3,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 27,
+    "Description": "Vacation leave",
+    "ActivityType": 5,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 901,
+    "Description": "Seedling transplant",
+    "ActivityType": 5,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 902,
+    "Description": "Tray sowing",
+    "ActivityType": 3,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 903,
+    "Description": "Bench cleaning",
+    "ActivityType": 6,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 950,
+    "Description": "Quality check",
+    "ActivityType": 3,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 951,
+    "Description": "Quality recheck",
+    "ActivityType": 3,
+    "IsActive": "tYES"
+  },
+  {
+    "Code": 952,
+    "Description": "Quality recount",
+    "ActivityType": 3,
+    "IsActive": "tYES"
+  }
+]

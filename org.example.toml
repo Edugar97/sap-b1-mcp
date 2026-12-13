@@ -1,0 +1,52 @@
+# Organization mode, SIMULATED: try the remote connector on your own machine
+# with the invented data in sample_data/ (fictional company "Verdant Labs").
+# No SAP, no network, no stored passwords.
+#
+#     .venv\Scripts\python -m src.org.app --config org.example.toml
+#
+# Then open http://127.0.0.1:8790/.well-known/oauth-authorization-server, or
+# connect an MCP client to http://127.0.0.1:8790/mcp and sign in on the login
+# page with a demo user of sample_data/sim_users.json:
+#     ana.demo / Demo-Ana-2026     luis.demo / Demo-Luis-2026
+#
+# For a real deployment see docs/remote-deployment.md: copy config.example.toml
+# to a private folder outside the repository instead of using this file.
+
+[service_layer]
+mode = "simulated"
+sample_data_dir = "sample_data"      # relative to the project root
+
+[org]
+public_url = "http://127.0.0.1:8790" # plain http is only accepted for 127.0.0.1 / localhost
+port = 8790
+# Every tool organization mode supports (all read-only).
+tools = ["list_recent_activities", "get_activity", "get_employee",
+         "list_production_orders", "get_production_order", "operator_hours_report",
+         "get_item_inventory", "list_inventory", "list_item_batches", "find_batch",
+         "list_expiring_batches", "list_batch_cost_movements",
+         "operator_bonus_report", "operator_quality_report", "responsible_team_report"]
+# DEVELOPMENT ONLY: lets local MCP clients (for example Claude Code) use a
+# http://localhost redirect URI. Keep it false on a real deployment.
+allow_localhost_redirects = true
+trust_cloudflare_ip_header = false   # no tunnel in front of this local server
+# Local state, inside the git-ignored demo_state/ folder.
+audit_dir = "demo_state/org_audit"
+data_dir = "demo_state/org_data"
+
+# Example dictionaries and rules (invented).
+[activities]
+activity_fields_file = "sample_data/activity_fields.example.toml"
+
+[inventory]
+inventory_fields_file = "sample_data/inventory_fields.example.toml"
+
+[bonus]
+rules_file = "sample_data/bonus_rules.example.toml"
+
+[operator_hours]
+lot_field = "U_LotReference"
+initial_quantity_field = "U_QtyStart"
+final_quantity_field = "U_QtyEnd"
+strip_last_name_number = true
+[operator_hours.subject_multipliers]
+"Night shift transplant" = 1.5

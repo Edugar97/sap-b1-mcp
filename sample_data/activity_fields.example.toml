@@ -1,0 +1,116 @@
+# Activity field dictionary: INVENTED example for the simulator and the tests.
+# The real dictionary of a company lives outside the repository and is named in
+# the config:  [activities] activity_fields_file = "C:/path/activity_fields.toml"
+
+[dates]
+activity_date_property = "StartDate"   # start date of the activity
+start_time_property = "StartTime"
+end_time_property = "EndTime"
+entry_date_property = "ActivityDate"   # date the activity was entered (informative)
+
+[duration]
+storage = "seconds"          # "seconds" (Service Layer) or "by_type" (convert by DurationType)
+check_against_times = true
+tolerance_minutes = 2
+
+[scales.rating_1_5]
+"1" = "Poor"
+"2" = "Fair"
+"3" = "Good"
+"4" = "Very good"
+"5" = "Excellent"
+
+[groups]
+production = "Production"
+quality = "Quality follow-up"
+other = "Other"
+
+[[field]]
+name = "U_QtyStart"
+label = "Initial quantity"
+kind = "quantity"
+group = "production"
+
+[[field]]
+name = "U_QtyEnd"
+label = "Final quantity"
+kind = "quantity"
+group = "production"
+
+[[field]]
+name = "U_LossContaminated"
+label = "Contaminated"
+kind = "quantity"
+group = "quality"
+
+[[field]]
+name = "U_LossWilted"
+label = "Wilted"
+kind = "quantity"
+group = "quality"
+
+[[field]]
+name = "U_LossStunted"
+label = "Stunted"
+kind = "quantity"
+group = "quality"
+
+[[field]]
+name = "U_TrayRating"
+label = "Tray condition"
+kind = "rating"
+group = "quality"
+
+[[field]]
+name = "U_WorkStatus"
+label = "Status"
+kind = "choice"
+group = "other"
+values = { "A" = "Not started", "B" = "In progress", "C" = "Finished" }
+
+# Fields read by the bonus tools (see bonus_rules.example.toml).
+[[field]]
+name = "U_Final"
+label = "Plants accepted"
+kind = "quantity"
+group = "production"
+
+[[field]]
+name = "U_LossA"
+label = "Rejected: weak roots"
+kind = "quantity"
+group = "quality"
+
+[[field]]
+name = "U_LossB"
+label = "Rejected: leaf damage"
+kind = "quantity"
+group = "quality"
+
+[[field]]
+name = "U_Lead"
+label = "Team lead"
+kind = "text"
+group = "other"
+
+[[field]]
+name = "U_MaintenanceNote"       # not in the sample database: ignored
+label = "Maintenance note"
+kind = "text"
+group = "other"
+
+[subjects]
+operation_types = { "3" = "Lab propagation", "5" = "Greenhouse", "6" = "Packing" }
+follow_up_subjects = [26]
+loss_fields = ["U_LossContaminated", "U_LossWilted", "U_LossStunted"]
+
+[subjects.hours_multiplier]
+"Night shift transplant" = 1.5
+
+[subjects.categories]
+absence = ["Vacation leave"]
+quality = ["Quality follow-up"]
+
+[notes]
+# Regular expressions removed from activity notes (e.g. ticket references).
+hide_patterns = ['#ticket-\d+']

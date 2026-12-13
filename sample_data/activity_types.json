@@ -1,0 +1,26 @@
+[
+  {
+    "Code": 1,
+    "Name": "Sales calls"
+  },
+  {
+    "Code": 2,
+    "Name": "Customer meetings"
+  },
+  {
+    "Code": 3,
+    "Name": "Lab propagation"
+  },
+  {
+    "Code": 4,
+    "Name": "Notes"
+  },
+  {
+    "Code": 5,
+    "Name": "Greenhouse"
+  },
+  {
+    "Code": 6,
+    "Name": "Packing"
+  }
+]
